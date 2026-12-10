@@ -35,6 +35,13 @@ function checkIsAndroidDevice(): boolean {
   return /android/i.test(window.navigator.userAgent);
 }
 
+function checkIsMobileDevice(): boolean {
+  if (typeof window === 'undefined') return false;
+  if (checkIsIOSDevice() || checkIsAndroidDevice()) return true;
+  const ua = window.navigator.userAgent.toLowerCase();
+  return /mobile|tablet|silk|kindle|playbook|bb10|opera mini|iemobile/.test(ua);
+}
+
 export function usePWAInstall() {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(() =>
     typeof window !== 'undefined' ? window.__deferredPWAPrompt ?? null : null
@@ -42,6 +49,7 @@ export function usePWAInstall() {
   const [isInstalled, setIsInstalled] = useState<boolean>(() => checkIsStandalone());
   const [isIOS] = useState<boolean>(() => checkIsIOSDevice());
   const [isAndroid] = useState<boolean>(() => checkIsAndroidDevice());
+  const [isMobile] = useState<boolean>(() => checkIsMobileDevice());
 
   useEffect(() => {
     setIsInstalled(checkIsStandalone());
@@ -104,6 +112,7 @@ export function usePWAInstall() {
     isInstalled,
     isIOS,
     isAndroid,
+    isMobile,
     install,
   };
 }

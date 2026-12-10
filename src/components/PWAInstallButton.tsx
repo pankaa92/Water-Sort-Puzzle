@@ -3,10 +3,10 @@ import { Download, Share, Smartphone, WifiOff, X } from 'lucide-react';
 import { useOnlineStatus, usePWAInstall } from '../hooks/usePWAInstall';
 
 export const PWAInstallButton: React.FC<{ compact?: boolean }> = ({ compact = false }) => {
-  const { isInstallable, isInstalled, isIOS, isAndroid, install } = usePWAInstall();
+  const { isInstallable, isInstalled, isIOS, isAndroid, isMobile, install } = usePWAInstall();
   const [guideMode, setGuideMode] = useState<'ios' | 'android' | null>(null);
 
-  if (isInstalled) {
+  if (isInstalled || !isMobile) {
     return null;
   }
 
