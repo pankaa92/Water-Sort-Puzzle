@@ -1,0 +1,6 @@
+{
+  "name": "Water Sort Puzzle",
+  "description": "A premium 3D Water Sort Puzzle game with realistic transparent glass tubes, fluid pouring animations, Web Audio sound effects, and 500+ progressively challenging levels.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
